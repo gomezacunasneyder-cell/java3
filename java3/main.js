@@ -66,3 +66,9 @@ function simularDescarga(nombreArchivo, callback) {
 simularDescarga("manual.pdf", () => {
     console.log("Archivo listo para abrir.");
 });
+obtenerUsuario()
+    .then(usuario => obtenerPedidos(usuario))
+    .then(pedidos => obtenerFactura(pedidos))
+    .then(factura => enviarCorreo(factura))
+    .then(() => console.log("Proceso finalizado"))
+    .catch(error => console.error("Ocurrió un error en el proceso:", error));
